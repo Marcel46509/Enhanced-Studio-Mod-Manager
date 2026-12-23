@@ -19,6 +19,10 @@ The **Roblox Studio Mod Manager** is an **unofficial**, open-source, alternative
 * File updates from Roblox's deployment servers are only applied where needed.
 * Runs and installs in a separate directory, 100% independent of Roblox Studio's bootstrapper.
 
+# TODO
+- [ ] Self-Updater
+- [ ] Offline Support
+- [ ] Enhance UI
 
 # Legal Mumbo Jumbo
 
