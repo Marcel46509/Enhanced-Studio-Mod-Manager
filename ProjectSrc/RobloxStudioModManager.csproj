@@ -100,6 +100,7 @@
   <PropertyGroup>
     <ApplicationManifest Condition="'$(CliBuild)' != 'true'">app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TargetFramework>net9.0-windows7.0</TargetFramework>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
     <DebugSymbols>true</DebugSymbols>
@@ -204,12 +205,6 @@
     <EmbeddedResource Include="Resources\Icon.ico" Condition="'$(CliBuild)' != 'true'" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Roblox-Deploy-History\RobloxDeployHistory.csproj">
-      <Project>{1ce1a9df-c2ff-49c4-9b7c-792c962c339f}</Project>
-      <Name>RobloxDeployHistory</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="Konscious.Security.Cryptography.Blake2">
       <Version>1.1.1</Version>
     </PackageReference>
@@ -217,7 +212,7 @@
       <Version>13.0.4</Version>
     </PackageReference>
     <PackageReference Include="PeNet" Condition="'$(CliBuild)' != 'true'">
-      <Version>6.1.2</Version>
+      <Version>4.1.5</Version>
     </PackageReference>
   </ItemGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
@@ -237,5 +232,8 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(CliBuild)' == 'true'">
     <Compile Remove="Forms\**\*.cs;Properties\Resources.Designer.cs;Utility\RobloxInternal.cs;Utility\SystemEvent.cs;Utility\StudioFFlagDumper.cs;Utility\PatternScanner.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="RobloxDeployHistory\RobloxDeployHistory.csproj" />
   </ItemGroup>
 </Project>

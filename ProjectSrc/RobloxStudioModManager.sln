@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.11.12315.225 stable
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RobloxStudioModManager", "RobloxStudioModManager.csproj", "{FAD2621F-B280-4D6D-A260-F410C5B06E0C}"
 EndProject
@@ -10,6 +10,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RobloxDeployHistory", "..\..\Roblox-Deploy-History\RobloxDeployHistory.csproj", "{1CE1A9DF-C2FF-49C4-9B7C-792C962C339F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RobloxStudioModManager.Tests", "..\Tests\RobloxStudioModManager.Tests.csproj", "{A36FE0DE-1A06-9F2E-15D1-6263F4578FF3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RobloxDeployHistory", "RobloxDeployHistory\RobloxDeployHistory.csproj", "{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -71,6 +73,22 @@ Global
 		{A36FE0DE-1A06-9F2E-15D1-6263F4578FF3}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A36FE0DE-1A06-9F2E-15D1-6263F4578FF3}.Release|x64.ActiveCfg = Release|Any CPU
 		{A36FE0DE-1A06-9F2E-15D1-6263F4578FF3}.Release|x64.Build.0 = Release|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Cli|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Cli|Any CPU.Build.0 = Debug|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Cli|x64.ActiveCfg = Debug|x64
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Cli|x64.Build.0 = Debug|x64
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Debug|x64.ActiveCfg = Debug|x64
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Debug|x64.Build.0 = Debug|x64
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Internal|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Internal|Any CPU.Build.0 = Debug|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Internal|x64.ActiveCfg = Debug|x64
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Internal|x64.Build.0 = Debug|x64
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Release|x64.ActiveCfg = Release|x64
+		{EF714FE0-80CA-4527-95FE-E13C9FDE4A8D}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
