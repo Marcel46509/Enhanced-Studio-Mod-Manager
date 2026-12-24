@@ -1,7 +1,7 @@
 <hr/>
 
 <p align="center">
-  <img width="256" height="256" src="https://raw.githubusercontent.com/MaximumADHD/Roblox-Studio-Mod-Manager/master/ProjectSrc/Resources/Logo.png"><h1 align=center>Enhanced Studio Mod Manager<br/>(By: Marcel46509)</h1>
+  <img width="256" height="256" src="https://raw.githubusercontent.com/Marcel46509/Enhanced-Studio-Mod-Manager/master/ProjectSrc/Resources/Logo.png"><h1 align=center>Enhanced Studio Mod Manager<br/>(By: Marcel46509)</h1>
   
 </p>
 
