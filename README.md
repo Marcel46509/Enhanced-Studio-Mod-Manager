@@ -23,7 +23,7 @@ The **Enhanced Studio Mod Manager** is an **unofficial**, open-source, alternati
 - [ ] Self-Updater
 - [ ] Offline Support
 - [ ] Quick Launch Shortcut
-- [ ] Enhance UI
+- [ ] Enhanced UI (WPF)
 
 # Legal
 
