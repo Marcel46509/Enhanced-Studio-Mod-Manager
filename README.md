@@ -9,7 +9,7 @@
 
 # What is this?
 
-The **Enhanced Studio Mod Manager** is an **unofficial**, open-source, alternative bootstrapper for Roblox Studio based on [Roblox-Studio-Mod-Manager](https://github.com/MaximumADHD/Roblox-Studio-Mod-Manager/tree/main). It is intended for power users who want to make experimental changes/tweaks to Roblox Studio without those changes being overwritten between version upgrades, and to experiment with new/unstable features of Roblox Studio before the general public.
+The **Enhanced Studio Mod Manager** is an **unofficial**, open-source, alternative bootstrapper for Roblox Studio based on [Roblox Studio Mod Manager](https://github.com/MaximumADHD/Roblox-Studio-Mod-Manager/tree/main). It is intended for power users who want to make experimental changes/tweaks to Roblox Studio without those changes being overwritten between version upgrades, and to experiment with new/unstable features of Roblox Studio before the general public.
 
 # Features
 * File overrides are sustained between updates.
