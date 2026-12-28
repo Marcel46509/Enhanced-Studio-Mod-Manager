@@ -72,10 +72,12 @@ namespace RobloxStudioModManager.Classes
 
                 var fileBytes = await downloadResponse.Content.ReadAsByteArrayAsync();
 
-                string newFilePath = Path.Combine(Program.CurrentDirectory, "EnhancedStudioModManager.exe.new");
-                string currentFilePath = Path.Combine(Program.CurrentDirectory, "EnhancedStudioModManager.exe");
+                string currentFilePath = Environment.ProcessPath;
+                string currentDirectory = Path.GetDirectoryName(currentFilePath)!;
 
-                string getFileNamePath = Path.GetFileName(Environment.ProcessPath);
+                string newFilePath = Path.Combine(currentDirectory, "EnhancedStudioModManager.exe.new");
+
+                string getFileNamePath = Path.GetFileName(currentFilePath);
 
                 File.WriteAllBytes(newFilePath, fileBytes);
 
