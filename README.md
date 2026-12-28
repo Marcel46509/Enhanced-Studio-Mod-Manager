@@ -20,10 +20,10 @@ The **Enhanced Studio Mod Manager** is an **unofficial**, open-source, alternati
 * Runs and installs in a separate directory, 100% independent of Roblox Studio's bootstrapper.
 
 # TODO
-- [ ] Self-Updater
+- [x] Self-Updater
 - [ ] Offline Support
-- [ ] Quick Launch Shortcut
-- [ ] Enhanced UI (WPF)
+- [x] Quick Launch Shortcut
+- [x] Enhanced UI (WPF)
 
 # Legal
 
