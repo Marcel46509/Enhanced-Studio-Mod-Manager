@@ -2,39 +2,37 @@ using System;
 using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
-using System.Net;
-using System.Windows.Forms;
-
+using System.Runtime.Versioning;
+using System.Windows;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-
 using Microsoft.Win32;
-using System.Runtime.Versioning;
+using RobloxStudioModManager.WPF;
+using RobloxStudioModManager.Classes;
 
 namespace RobloxStudioModManager
 {
     static class Program
     {
         public const string RepoBranch = "main";
-        public const string RepoOwner = "MaximumADHD";
-        public const string RepoName = "Roblox-Studio-Mod-Manager";
-        public const string ReleaseTag = "v2026.12.07.0d730cb";
+        public const string RepoOwner = "Marcel46509";
+        public const string RepoName = "Enhanced-Studio-Mod-Manager";
+
+        public static readonly string ReleaseUrl = $"https://api.github.com/repos/{RepoOwner}/{RepoName}/releases/latest";
 
         public const string BaseUrl = "https://setup.rbxcdn.com";
         public static readonly string BaseConfigUrl = $"https://raw.githubusercontent.com/{RepoOwner}/{RepoName}/{RepoBranch}/Config/";
-
-        [SupportedOSPlatform("windows")]
-        private static RegistryKey LegacyRegistry => Registry.CurrentUser.GetSubKey("SOFTWARE", "Roblox Studio Mod Manager");
 
         public static readonly CultureInfo Format = CultureInfo.InvariantCulture;
 
         public const StringComparison StringFormat = StringComparison.Ordinal;
         public static readonly NumberFormatInfo NumberFormat = NumberFormatInfo.InvariantInfo;
 
+        public static string CurrentDirectory => AppDomain.CurrentDomain.BaseDirectory;
         public static string RootDir { get; private set; }
-        public static ModManagerState State { get; private set; }
 
-        public static bool AllowUnsupportedVersions { get; private set; }
+        public static ModManagerState State { get; private set; }
+        public static Updater SelfUpdater { get; private set; }
 
         private readonly static JsonSerializerSettings JsonSettings = new()
         {
@@ -58,9 +56,7 @@ namespace RobloxStudioModManager
         {
             const string _ = ""; // Default empty key/value.
 
-            string modManagerPath = Application.ExecutablePath
-                .Replace('"', ' ')
-                .Trim();
+            string modManagerPath = Environment.ProcessPath;
 
             // Register the base "Roblox.Place" open protocol.
             RegistryKey classes = Registry.CurrentUser.GetSubKey("SOFTWARE", "Classes");
@@ -116,40 +112,11 @@ namespace RobloxStudioModManager
             }
         }
 
-        private static void ConvertLegacy(RegistryKey regKey, JObject node)
-        {
-            if (!OperatingSystem.IsWindows())
-                return;
-
-            foreach (var name in regKey.GetValueNames())
-            {
-                string key = name.Replace(" ", "");
-                object value = regKey.GetValue(name);
-
-                var token = JToken.FromObject(value);
-                node.Add(key, token);
-            }
-
-            foreach (var subKeyName in regKey.GetSubKeyNames())
-            {
-                var subKey = regKey.OpenSubKey(subKeyName);
-                var child = new JObject();
-
-                ConvertLegacy(subKey, child);
-                node.Add(subKeyName, child);
-            }
-        }
-
         public static void SaveState()
         {
             var stateFile = Path.Combine(RootDir, "state.json");
             string json = JsonConvert.SerializeObject(State, Formatting.Indented, JsonSettings);
             File.WriteAllText(stateFile, json);
-        }
-
-        static void OnExiting(object sender, EventArgs e)
-        {
-            SaveState();
         }
 
         [STAThread]
@@ -158,12 +125,13 @@ namespace RobloxStudioModManager
         {
             // Initialize application state.
             var localAppData = Environment.GetEnvironmentVariable("localappdata");
-            RootDir = Path.Combine(localAppData, "Roblox Studio Mod Manager");
+            RootDir = Path.Combine(localAppData, "Enhanced Studio Mod Manager");
 
             if (!Directory.Exists(RootDir))
                 Directory.CreateDirectory(RootDir);
 
             var stateFile = Path.Combine(RootDir, "state.json");
+
             string json = "";
 
             if (File.Exists(stateFile))
@@ -173,11 +141,46 @@ namespace RobloxStudioModManager
             {
                 var root = new JObject();
 
-                if (OperatingSystem.IsWindows())
-                    ConvertLegacy(LegacyRegistry, root);
-
                 json = root.ToString();
+
                 File.WriteAllText(stateFile, json);
+            }
+
+            string versionFile = Path.Combine(RootDir, "version.txt");
+
+            bool skipPrompt = false;
+
+            if (!File.Exists(versionFile))
+            {
+                File.WriteAllText(versionFile, "");
+                skipPrompt = true;
+            }
+
+            SelfUpdater = new Updater(ReleaseUrl, versionFile);
+
+            while (SelfUpdater.IsUpdateAvailableAsync().Result) // Had to do it like that because Main() cannot be async.
+            {
+                MessageBoxResult result;
+
+                if (!skipPrompt)
+                {
+                    result = MessageBox.Show("A new version of the Enhanced Studio Mod Manager is available. Would you like to update now?", "Update Available", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                }
+                else
+                {
+                    result = MessageBoxResult.Yes; // Why? Let's say the user has a version from 202- of the mod manager, and they have no idea that a new version is available. So we force an update on first launch, It's only when user has never launched the mod manager before.
+                }
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    SelfUpdater.UpdateLauncherAsync().Wait();
+                }
+                else
+                {
+                    break;
+                }
+                
+                return; // Exit the application after updating
             }
 
             var unprocessedArgs = new List<string>();
@@ -193,26 +196,29 @@ namespace RobloxStudioModManager
 
                     /*case "-allowunsupported":
                     {
-                        AllowUnsupportedVersions = true;
+                        AllowUnsupportedVersions = true; // Outdated
                         break;
                     }*/
                     default:
-                    {
-                        unprocessedArgs.Add(rawArg);
-                        break;
-                    }
+                        {
+                            unprocessedArgs.Add(rawArg);
+                            break;
+                        }
                 }
             }
 
             var args = unprocessedArgs.ToArray();
+
             State = JsonConvert.DeserializeObject<ModManagerState>(json) ?? new ModManagerState();
 
-            // Standard windows form jank
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            var app = new App
+            {
+                ShutdownMode = ShutdownMode.OnMainWindowClose
+            };
 
-            Application.ApplicationExit += new EventHandler(OnExiting);
-            Application.Run(new Launcher(args));
+            app.InitializeComponent();
+            app.Exit += (_, _) => SaveState();
+            app.Run(new Launcher(args));
         }
     }
 }

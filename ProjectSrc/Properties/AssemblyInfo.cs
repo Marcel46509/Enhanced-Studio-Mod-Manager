@@ -6,11 +6,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Roblox Studio Mod Manager")]
-[assembly: AssemblyDescription("An unofficial, open-source, custom bootstrapper for Roblox Studio that provides more flexibility to power users looking to make experimental customizations to Roblox Studio, and test new features before they are available to the public.")]
+[assembly: AssemblyTitle("Enhanced Studio Mod Manager")]
+[assembly: AssemblyDescription("An unofficial, open-source, custom bootstrapper for Roblox Studio based on Roblox Studio Mod Manager.")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Roblox Studio Mod Manager")]
+[assembly: AssemblyProduct("Enhanced Studio Mod Manager")]
 [assembly: AssemblyCopyright("")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

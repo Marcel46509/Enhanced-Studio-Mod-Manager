@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using RobloxDeployHistory;
 
 namespace RobloxStudioModManager
 {
@@ -42,6 +41,8 @@ namespace RobloxStudioModManager
     {
         public string TargetVersion { get; set; } = "";
         public bool DisableFlagWarning { get; set; } = false;
+        public bool DebugMode { get; set; } = false;
+        public bool AllowUnsupportedVersions { get; set; } = false;
         public VersionManifest VersionData { get; set; } = new VersionManifest();
         public ChannelManifest ChannelData { get; set; } = new ChannelManifest();
         public SortedDictionary<string, string> FileManifest { get; set; } = new SortedDictionary<string, string>();

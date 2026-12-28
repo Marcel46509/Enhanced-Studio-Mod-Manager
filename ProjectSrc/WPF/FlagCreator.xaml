@@ -1,0 +1,28 @@
+﻿<Window x:Class="RobloxStudioModManager.WPF.FlagCreator"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        Title="Add Custom Flag" Width="300" SizeToContent="Height" ResizeMode="NoResize" Topmost="True"
+        ShowInTaskbar="False" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI">
+    <StackPanel Margin="12">
+        <Label Content="Name:"/>
+        <TextBox x:Name="flagName"/>
+        <Label Content="Class:"/>
+        <ComboBox x:Name="flagClass" SelectedIndex="0">
+            <ComboBoxItem Content="Fast (F)"/>
+            <ComboBoxItem Content="Dynamic Fast (DF)"/>
+            <ComboBoxItem Content="Synchronized Fast (SF)"/>
+        </ComboBox>
+        <Label Content="Type:"/>
+        <ComboBox x:Name="flagType" SelectedIndex="0">
+            <ComboBoxItem Content="Flag"/>
+            <ComboBoxItem Content="Int"/>
+            <ComboBoxItem Content="Log"/>
+            <ComboBoxItem Content="String"/>
+        </ComboBox>
+        <UniformGrid Columns="2" Margin="0,12,0,0">
+            <Button Content="Cancel" Style="{StaticResource ButtonStyle}" IsCancel="True" Margin="0,0,4,0" Padding="6" Click="Button_Click"/>
+            <Button Content="Create" Style="{StaticResource ButtonStyle}" IsDefault="True" Margin="4,0,0,0" Padding="6" Click="Button_Click_1"/>
+        </UniformGrid>
+    </StackPanel>
+</Window>

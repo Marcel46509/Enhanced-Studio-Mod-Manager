@@ -12,7 +12,8 @@ using System.Threading;
 using System.Threading.Tasks;
 
 #if !CLI
-using System.Windows.Forms;
+using System.Windows;
+using RobloxStudioModManager.WPF;
 #endif
 
 using Newtonsoft.Json;
@@ -315,7 +316,7 @@ namespace RobloxStudioModManager
             if (channelData == null)
                 channelData = Program.State.ChannelData;
 
-            var logData = await StudioDeployLogs.Get(Program.AllowUnsupportedVersions, channelData.ChannelName, channelData.ChannelToken);
+            var logData = await StudioDeployLogs.Get(Program.State.AllowUnsupportedVersions, channelData.ChannelName, channelData.ChannelToken);
             HashSet<DeployLog> targets = logData.CurrentLogs;
 
             DeployLog target = targets
@@ -349,7 +350,7 @@ namespace RobloxStudioModManager
             
             return latest;
 #else
-            var logData = await StudioDeployLogs.Get(Program.AllowUnsupportedVersions, channelData.ChannelName, channelData.ChannelToken);
+            var logData = await StudioDeployLogs.Get(Program.State.AllowUnsupportedVersions, channelData.ChannelName, channelData.ChannelToken);
             var build = logData.CurrentLogs.LastOrDefault();
             var info = new ClientVersionInfo(build);
 
@@ -707,7 +708,7 @@ namespace RobloxStudioModManager
 
             if (initialRunning.Count > 0 && OperatingSystem.IsWindowsVersionAtLeast(6, 1))
             {
-                DialogResult result = DialogResult.OK;
+                var result = MessageBoxResult.OK;
 
                 if (mainState == Program.State)
                 {
@@ -718,17 +719,15 @@ namespace RobloxStudioModManager
                         "Press Cancel to skip this update temporarily.",
 
                         "Notice",
-                        MessageBoxButtons.OKCancel,
-                        MessageBoxIcon.Warning,
-                        MessageBoxDefaultButton.Button1,
+                        MessageBoxButton.OKCancel,
+                        MessageBoxImage.Warning,
+                        MessageBoxResult.OK,
                         MessageBoxOptions.DefaultDesktopOnly
                     );
                 }
 
-                if (result == DialogResult.Cancel)
-                {
+                if (result == MessageBoxResult.Cancel)
                     return false;
-                }
             }
 
             // Close all running processes
@@ -826,7 +825,6 @@ namespace RobloxStudioModManager
                 
                 if (studioClosed)
                 {
-                    const string binaryType = "WindowsStudio64";
                     string versionId = versionInfo.Version;
 
                     var installVersion = versionId

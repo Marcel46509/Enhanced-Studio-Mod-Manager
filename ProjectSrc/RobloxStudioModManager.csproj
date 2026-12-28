@@ -12,10 +12,10 @@
     <OutputType Condition="'$(CliBuild)' == 'true'">Exe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>RobloxStudioModManager</RootNamespace>
-    <AssemblyName>RobloxStudioModManager</AssemblyName>
+    <AssemblyName>EnhancedStudioModManager</AssemblyName>
     <TargetFramework Condition="'$(CliBuild)' != 'true'">net10.0-windows</TargetFramework>
     <TargetFramework Condition="'$(CliBuild)' == 'true'">net10.0</TargetFramework>
-    <UseWindowsForms Condition="'$(CliBuild)' != 'true'">true</UseWindowsForms>
+    <UseWindowsForms Condition="'$(CliBuild)' != 'true'">False</UseWindowsForms>
     <EnableWindowsTargeting Condition="'$(CliBuild)' != 'true'">true</EnableWindowsTargeting>
     <SupportedOSPlatformVersion Condition="'$(CliBuild)' != 'true'">7.0</SupportedOSPlatformVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -43,9 +43,8 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <SupportUrl>https://www.twitter.com/MaximumADHD</SupportUrl>
-    <ProductName>Roblox Studio Mod Manager</ProductName>
-    <PublisherName>MaximumADHD</PublisherName>
+    <ProductName>Enhanced Studio Mod Manager</ProductName>
+    <PublisherName>Marcel46509</PublisherName>
     <ApplicationRevision>0</ApplicationRevision>
     <ApplicationVersion>1.0.0.0</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
@@ -100,7 +99,9 @@
   <PropertyGroup>
     <ApplicationManifest Condition="'$(CliBuild)' != 'true'">app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <TargetFramework>net9.0-windows7.0</TargetFramework>
+    <TargetFramework>net9.0-windows10.0.17763.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>True</UseWPF>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
     <DebugSymbols>true</DebugSymbols>
@@ -144,13 +145,10 @@
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Forms\FlagCreator.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\FlagCreator.Designer.cs">
-      <DependentUpon>FlagCreator.cs</DependentUpon>
-    </Compile>
     <Compile Include="History\*.cs" />
+    <Compile Include="App.xaml.cs" />
+    <Compile Include="Classes\Globals\GithubRelease.cs" />
+    <Compile Include="Classes\Updater.cs" />
     <Compile Include="Utility\AppState.cs" />
     <Compile Include="Utility\CustomFlag.cs" />
     <Compile Include="Utility\FVariable.cs" />
@@ -163,37 +161,16 @@
     <Compile Include="Utility\StudioFFlagDumper.cs" />
     <Compile Include="Utility\SystemEvent.cs" />
     <Compile Include="Bootstrapper\*.cs" />
-    <Compile Include="Forms\BootstrapperForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\BootstrapperForm.Designer.cs">
-      <DependentUpon>BootstrapperForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\FlagEditor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\FlagEditor.Designer.cs">
-      <DependentUpon>FlagEditor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Launcher.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Launcher.Designer.cs">
-      <DependentUpon>Launcher.cs</DependentUpon>
-    </Compile>
     <Compile Include="Program.cs" Condition="'$(CliBuild)' != 'true'" />
     <Compile Include="CliProgram.cs" Condition="'$(CliBuild)' == 'true'" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Properties\Resources.resx" Condition="'$(CliBuild)' != 'true'">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <SubType>Designer</SubType>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
+    <Compile Include="WPF\BootstrapperForm.xaml.cs" />
+    <Compile Include="WPF\FlagCreator.xaml.cs" />
+    <Compile Include="WPF\FlagEditor.xaml.cs" />
+    <Compile Include="WPF\FlagRow.cs" />
+    <Compile Include="WPF\Launcher.xaml.cs" />
+    <Compile Include="WPF\Settings.xaml.cs" />
+    <Content Include="Resources\Icon.ico" />
     <None Include=".editorconfig" />
     <None Include="app.manifest" />
     <None Include="App.config" />
@@ -205,6 +182,7 @@
     <EmbeddedResource Include="Resources\Icon.ico" Condition="'$(CliBuild)' != 'true'" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="HandyControl" Version="3.5.1" />
     <PackageReference Include="Konscious.Security.Cryptography.Blake2">
       <Version>1.1.1</Version>
     </PackageReference>
@@ -231,9 +209,24 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup Condition="'$(CliBuild)' == 'true'">
-    <Compile Remove="Forms\**\*.cs;Properties\Resources.Designer.cs;Utility\RobloxInternal.cs;Utility\SystemEvent.cs;Utility\StudioFFlagDumper.cs;Utility\PatternScanner.cs" />
+    <Compile Remove="Properties\Resources.Designer.cs;Utility\RobloxInternal.cs;Utility\SystemEvent.cs;Utility\StudioFFlagDumper.cs;Utility\PatternScanner.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="RobloxDeployHistory\RobloxDeployHistory.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Styles\" />
+  </ItemGroup>
+	<PropertyGroup>
+		<ApplicationIcon>Resources\Icon.ico</ApplicationIcon>
+	</PropertyGroup>
+	<ItemGroup>
+	  <Page Include="App.xaml" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Resources\Logo.png" />
+	</ItemGroup>
+	<PropertyGroup>
+		<StartupObject>RobloxStudioModManager.Program</StartupObject>
+	</PropertyGroup>
 </Project>

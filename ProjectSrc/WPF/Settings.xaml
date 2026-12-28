@@ -1,0 +1,16 @@
+﻿<Window x:Class="RobloxStudioModManager.WPF.Settings"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:local="clr-namespace:RobloxStudioModManager.WPF"
+        mc:Ignorable="d"
+        Title="Settings" Width="300" SizeToContent="Height" ResizeMode="NoResize" Topmost="True"
+        ShowInTaskbar="False" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI">
+    <StackPanel Margin="12">
+        <CheckBox x:Name="debugModeCheckBox" Content="Debug Mode" Checked="debugModeCheckBox_Checked" Unchecked="debugModeCheckBox_Checked" Margin="0 0 0 6"/>
+        <CheckBox x:Name="allowUnsupportedVersions" Content="Allow Unsupported Versions" Checked="allowUnsupportedVersions_Checked" Unchecked="allowUnsupportedVersions_Checked" Margin="0 0 0 6"/>
+        <Button x:Name="shortcutButton" Style="{StaticResource ButtonStyle}" Content="Create Quick Launch Shortcut" Click="shortcutButton_Click" Margin="0 6"/>
+    </StackPanel>
+</Window>
