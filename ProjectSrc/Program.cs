@@ -156,33 +156,6 @@ namespace RobloxStudioModManager
                 skipPrompt = true;
             }
 
-            SelfUpdater = new Updater(ReleaseUrl, versionFile);
-
-            while (SelfUpdater.IsUpdateAvailableAsync().Result) // Had to do it like that because Main() cannot be async.
-            {
-                MessageBoxResult result;
-
-                if (!skipPrompt)
-                {
-                    result = MessageBox.Show("A new version of the Enhanced Studio Mod Manager is available. Would you like to update now?", "Update Available", MessageBoxButton.YesNo, MessageBoxImage.Information);
-                }
-                else
-                {
-                    result = MessageBoxResult.Yes; // Why? Let's say the user has a version from 202- of the mod manager, and they have no idea that a new version is available. So we force an update on first launch, It's only when user has never launched the mod manager before.
-                }
-
-                if (result == MessageBoxResult.Yes)
-                {
-                    SelfUpdater.UpdateLauncherAsync().Wait();
-                }
-                else
-                {
-                    break;
-                }
-                
-                return; // Exit the application after updating
-            }
-
             var unprocessedArgs = new List<string>();
 
             foreach (var rawArg in rawArgs)
@@ -210,6 +183,33 @@ namespace RobloxStudioModManager
             var args = unprocessedArgs.ToArray();
 
             State = JsonConvert.DeserializeObject<ModManagerState>(json) ?? new ModManagerState();
+
+            SelfUpdater = new Updater(ReleaseUrl, versionFile);
+
+            while (SelfUpdater.IsUpdateAvailableAsync().Result) // Had to do it like that because Main() cannot be async.
+            {
+                MessageBoxResult result;
+
+                if (!skipPrompt)
+                {
+                    result = MessageBox.Show("A new version of the Enhanced Studio Mod Manager is available. Would you like to update now?", "Update Available", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                }
+                else
+                {
+                    result = MessageBoxResult.Yes; // Why? Let's say the user has a version from 202- of the mod manager, and they have no idea that a new version is available. So we force an update on first launch, It's only when user has never launched the mod manager before.
+                }
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    SelfUpdater.UpdateLauncherAsync().Wait();
+                }
+                else
+                {
+                    break;
+                }
+
+                return; // Exit the application after updating
+            }
 
             var app = new App
             {
