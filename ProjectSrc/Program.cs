@@ -28,7 +28,7 @@ namespace RobloxStudioModManager
         public const StringComparison StringFormat = StringComparison.Ordinal;
         public static readonly NumberFormatInfo NumberFormat = NumberFormatInfo.InvariantInfo;
 
-        public static string CurrentDirectory => AppDomain.CurrentDomain.BaseDirectory;
+        public static string CurrentDirectory => Directory.GetCurrentDirectory();
         public static string RootDir { get; private set; }
 
         public static ModManagerState State { get; private set; }
