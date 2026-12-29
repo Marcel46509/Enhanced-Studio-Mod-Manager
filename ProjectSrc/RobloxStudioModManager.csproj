@@ -13,8 +13,8 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>RobloxStudioModManager</RootNamespace>
     <AssemblyName>EnhancedStudioModManager</AssemblyName>
-    <TargetFramework Condition="'$(CliBuild)' != 'true'">net10.0-windows</TargetFramework>
-    <TargetFramework Condition="'$(CliBuild)' == 'true'">net10.0</TargetFramework>
+    <TargetFramework Condition="'$(CliBuild)' != 'true'">net9.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(CliBuild)' == 'true'">net9.0</TargetFramework>
     <UseWindowsForms Condition="'$(CliBuild)' != 'true'">False</UseWindowsForms>
     <EnableWindowsTargeting Condition="'$(CliBuild)' != 'true'">true</EnableWindowsTargeting>
     <SupportedOSPlatformVersion Condition="'$(CliBuild)' != 'true'">7.0</SupportedOSPlatformVersion>
@@ -99,8 +99,8 @@
   <PropertyGroup>
     <ApplicationManifest Condition="'$(CliBuild)' != 'true'">app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <TargetFramework>net9.0-windows10.0.17763.0</TargetFramework>
-    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+	<TargetFramework>net9.0-windows</TargetFramework>
+	<EnableWindowsTargeting>true</EnableWindowsTargeting>
     <UseWPF>True</UseWPF>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
