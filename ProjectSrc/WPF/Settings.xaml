@@ -10,6 +10,7 @@
         ShowInTaskbar="False" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI">
     <StackPanel Margin="12">
         <CheckBox x:Name="debugModeCheckBox" Content="Debug Mode" Checked="debugModeCheckBox_Checked" Unchecked="debugModeCheckBox_Checked" Margin="0 0 0 6"/>
+        <CheckBox x:Name="autoUpdateCheckBox" Content="Auto Updates" Checked="autoUpdateCheckBox_Checked" Unchecked="autoUpdateCheckBox_Checked" Margin="0 0 0 6"/>
         <CheckBox x:Name="allowUnsupportedVersions" Content="Allow Unsupported Versions" Checked="allowUnsupportedVersions_Checked" Unchecked="allowUnsupportedVersions_Checked" Margin="0 0 0 6"/>
         <Button x:Name="shortcutButton" Style="{StaticResource ButtonStyle}" Content="Create Quick Launch Shortcut" Click="shortcutButton_Click" Margin="0 6"/>
     </StackPanel>

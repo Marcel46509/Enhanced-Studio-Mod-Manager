@@ -28,7 +28,7 @@ namespace RobloxStudioModManager
         public const StringComparison StringFormat = StringComparison.Ordinal;
         public static readonly NumberFormatInfo NumberFormat = NumberFormatInfo.InvariantInfo;
 
-        public static string CurrentDirectory => AppDomain.CurrentDomain.BaseDirectory;
+        public static string CurrentDirectory { get; private set; }
         public static string RootDir { get; private set; }
 
         public static ModManagerState State { get; private set; }
@@ -123,7 +123,14 @@ namespace RobloxStudioModManager
         [SupportedOSPlatform("windows")]
         static void Main(string[] rawArgs)
         {
+            // Init the REAL current directory
+
+            string currentFilePath = Environment.ProcessPath;
+
+            CurrentDirectory = Path.GetDirectoryName(currentFilePath)!;
+
             // Initialize application state.
+
             var localAppData = Environment.GetEnvironmentVariable("localappdata");
             RootDir = Path.Combine(localAppData, "Enhanced Studio Mod Manager");
 
@@ -153,7 +160,7 @@ namespace RobloxStudioModManager
             if (!File.Exists(versionFile))
             {
                 File.WriteAllText(versionFile, "");
-                skipPrompt = true;
+                skipPrompt = true; // Why? Let's say the user has a version from 202- of the mod manager, and they have no idea that a new version is available. So we force an update on first launch, It's only when user has never launched the mod manager before.
             }
 
             var unprocessedArgs = new List<string>();
@@ -184,6 +191,11 @@ namespace RobloxStudioModManager
 
             State = JsonConvert.DeserializeObject<ModManagerState>(json) ?? new ModManagerState();
 
+            if (State.AutoUpdates)
+            {
+                skipPrompt = true;
+            }
+
             SelfUpdater = new Updater(ReleaseUrl, versionFile);
 
             while (SelfUpdater.IsUpdateAvailableAsync().Result) // Had to do it like that because Main() cannot be async.
@@ -196,7 +208,7 @@ namespace RobloxStudioModManager
                 }
                 else
                 {
-                    result = MessageBoxResult.Yes; // Why? Let's say the user has a version from 202- of the mod manager, and they have no idea that a new version is available. So we force an update on first launch, It's only when user has never launched the mod manager before.
+                    result = MessageBoxResult.Yes;
                 }
 
                 if (result == MessageBoxResult.Yes)

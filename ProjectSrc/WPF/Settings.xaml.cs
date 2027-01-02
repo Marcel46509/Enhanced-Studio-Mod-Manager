@@ -15,6 +15,7 @@ namespace RobloxStudioModManager.WPF
 
             debugModeCheckBox.IsChecked = Program.State.DebugMode;
             allowUnsupportedVersions.IsChecked = Program.State.AllowUnsupportedVersions;
+            autoUpdateCheckBox.IsChecked = Program.State.AutoUpdates;
         }
 
         private void shortcutButton_Click(object sender, RoutedEventArgs e)
@@ -69,6 +70,11 @@ namespace RobloxStudioModManager.WPF
             {
                 mainWindow.setVersionHistory();
             }
+        }
+
+        private void autoUpdateCheckBox_Checked(object sender, RoutedEventArgs e)
+        {
+            Program.State.AutoUpdates = autoUpdateCheckBox.IsChecked ?? false;
         }
     }
 }

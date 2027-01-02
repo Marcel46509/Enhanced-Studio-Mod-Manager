@@ -42,6 +42,7 @@ namespace RobloxStudioModManager
         public string TargetVersion { get; set; } = "";
         public bool DisableFlagWarning { get; set; } = false;
         public bool DebugMode { get; set; } = false;
+        public bool AutoUpdates { get; set; } = false;
         public bool AllowUnsupportedVersions { get; set; } = false;
         public VersionManifest VersionData { get; set; } = new VersionManifest();
         public ChannelManifest ChannelData { get; set; } = new ChannelManifest();
